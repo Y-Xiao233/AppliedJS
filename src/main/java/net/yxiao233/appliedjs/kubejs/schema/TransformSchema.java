@@ -13,7 +13,7 @@ import net.yxiao233.appliedjs.kubejs.component.transform.TransformCircumstanceCo
 import java.util.List;
 
 public interface TransformSchema {
-    RecipeKey<List<Ingredient>> INPUTS = ComponentHelper.simpleList(new IngredientComponent(IngredientComponent.OPTIONAL_INGREDIENT,Ingredient.CODEC,true)).inputKey("ingredients");
+    RecipeKey<List<Ingredient>> INPUTS = ComponentHelper.simpleList(IngredientComponent.OPTIONAL_INGREDIENT).inputKey("ingredients");
     RecipeKey<ItemStack> OUTPUT = ItemStackComponent.ITEM_STACK.outputKey("result");
     RecipeKey<TransformCircumstance> CIRCUMSTANCE = TransformCircumstanceComponent.SINGLE.inputKey("circumstance");
     RecipeSchema SCHEMA = new RecipeSchema(CIRCUMSTANCE, OUTPUT, INPUTS);

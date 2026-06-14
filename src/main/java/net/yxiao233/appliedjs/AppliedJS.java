@@ -3,7 +3,7 @@ package net.yxiao233.appliedjs;
 import appeng.api.upgrades.Upgrades;
 import com.mojang.logging.LogUtils;
 import dev.latvian.mods.kubejs.script.ScriptType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -27,7 +27,7 @@ public class AppliedJS {
         });
     }
 
-    public static ResourceLocation makeId(String path){
-        return ResourceLocation.fromNamespaceAndPath(MODID,path);
+    public static Identifier makeId(String path){
+        return Identifier.fromNamespaceAndPath(MODID,path);
     }
 }

@@ -5,17 +5,19 @@ import com.mojang.serialization.Codec;
 import dev.latvian.mods.kubejs.recipe.component.RecipeComponent;
 import dev.latvian.mods.kubejs.recipe.component.RecipeComponentType;
 import dev.latvian.mods.rhino.type.TypeInfo;
+import net.minecraft.resources.ResourceKey;
 import net.yxiao233.appliedjs.kubejs.component.ComponentHelper;
+import org.jspecify.annotations.NonNull;
 
-public record TransformCircumstanceComponent(RecipeComponentType<?> type) implements RecipeComponent<TransformCircumstance> {
-    public static final RecipeComponentType<TransformCircumstance> SINGLE = ComponentHelper.simpleType("transform_circumstance", TransformCircumstanceComponent::new);
+public record TransformCircumstanceComponent(ResourceKey<RecipeComponentType<?>> type) implements RecipeComponent<TransformCircumstance> {
+    public static final TransformCircumstanceComponent SINGLE = new TransformCircumstanceComponent(ComponentHelper.key("transform_circumstance"));
     @Override
-    public Codec<TransformCircumstance> codec() {
+    public @NonNull Codec<TransformCircumstance> codec() {
         return TransformCircumstance.CODEC;
     }
 
     @Override
-    public TypeInfo typeInfo() {
+    public @NonNull TypeInfo typeInfo() {
         return TypeInfo.of(TransformCircumstance.class);
     }
 }

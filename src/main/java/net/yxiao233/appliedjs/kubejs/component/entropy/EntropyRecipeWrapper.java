@@ -4,6 +4,7 @@ import appeng.recipes.entropy.EntropyMode;
 import appeng.recipes.entropy.EntropyRecipe;
 import appeng.recipes.entropy.PropertyValueMatcher;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 import net.yxiao233.appliedjs.utils.KubeUtil;
@@ -38,7 +39,7 @@ public class EntropyRecipeWrapper {
         Map<String, String> outputFluidProperties = new HashMap<>();
         boolean keepBlockProperties = true;
         boolean keepFluidProperties = true;
-        List<ItemStack> drops = new ArrayList<>();
+        List<ItemStackTemplate> drops = new ArrayList<>();
         Supplier<Block> block;
         Supplier<Fluid> fluid;
         public EntropyContentBuilder(Supplier<Block> block, Supplier<Fluid> fluid){

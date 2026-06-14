@@ -6,7 +6,7 @@ import appeng.api.upgrades.UpgradeInventories;
 import appeng.util.inv.AppEngInternalInventory;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.yxiao233.appliedjs.kubejs.event.UpgradesEventJS;
@@ -25,7 +25,7 @@ public class UpgradeInventoriesMixin {
             Class<?> machineUpgradeInventoryClass = Class.forName("appeng.api.upgrades.MachineUpgradeInventory");
             Item machine = ReflectionUtil.getFirstPrivateField(Item.class, original, upgradeInventoryClass);
             if(machine != null){
-                ResourceLocation id = BuiltInRegistries.ITEM.getKey(machine);
+                Identifier id = BuiltInRegistries.ITEM.getKey(machine);
                 if(UpgradesEventJS.map.containsKey(id)){
                     AppEngInternalInventory inventory = (AppEngInternalInventory) original;
                     MachineUpgradesChanged changed = ReflectionUtil.getFirstPrivateField(MachineUpgradesChanged.class, original, machineUpgradeInventoryClass);

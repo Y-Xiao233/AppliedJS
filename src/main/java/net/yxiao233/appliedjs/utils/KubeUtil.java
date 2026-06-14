@@ -2,7 +2,7 @@ package net.yxiao233.appliedjs.utils;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +21,7 @@ public class KubeUtil {
     public static Supplier<Item> getItemFromObject(Object obj){
         return switch (obj){
             case Item item -> () -> item;
-            case ResourceLocation location -> getItemFromId(location);
+            case Identifier location -> getItemFromId(location);
             case String s -> getItemFromString(s);
             case ItemStack stack -> stack::getItem;
             case ItemLike itemLike -> itemLike::asItem;
@@ -33,7 +33,7 @@ public class KubeUtil {
     public static Supplier<Block> getBlockFromObject(Object obj){
         return switch (obj){
             case Block block -> () -> block;
-            case ResourceLocation location -> getBlockFromId(location);
+            case Identifier location -> getBlockFromId(location);
             case String s -> getBlockFromString(s);
             case BlockState state -> state::getBlock;
             case null -> () -> Blocks.AIR;
@@ -44,7 +44,7 @@ public class KubeUtil {
     public static Supplier<Fluid> getFluidFromObject(Object obj){
         return switch (obj){
             case Fluid fluid -> () -> fluid;
-            case ResourceLocation location -> getFluidFromId(location);
+            case Identifier location -> getFluidFromId(location);
             case String s -> getFluidFromString(s);
             case FluidStack stack -> stack::getFluid;
             default -> throw new UnsupportedOperationException("Type Unknown");
@@ -55,7 +55,7 @@ public class KubeUtil {
     public static TagKey<Fluid> getFluidTagFromObject(Object obj){
         return switch (obj){
             case TagKey<?> key when key.isFor(Registries.FLUID) -> (TagKey<Fluid>) key;
-            case ResourceLocation location  -> TagKey.create(Registries.FLUID, location);
+            case Identifier location  -> TagKey.create(Registries.FLUID, location);
             case String s -> TagKey.create(Registries.FLUID, getIdFromString(s));
             default -> throw new UnsupportedOperationException("Type Unknown");
         };
@@ -64,7 +64,7 @@ public class KubeUtil {
     public static Supplier<ItemStack> getItemStackFromObject(Object obj){
         return switch (obj){
             case Item item -> () -> new ItemStack(item,1);
-            case ResourceLocation location -> () -> new ItemStack(getItemFromId(location).get(),1);
+            case Identifier location -> () -> new ItemStack(getItemFromId(location).get(),1);
             case String s -> getItemStackFromString(s);
             case ItemStack stack -> () -> stack;
             case ItemLike itemLike -> () -> new ItemStack(itemLike.asItem(),1);
@@ -93,37 +93,37 @@ public class KubeUtil {
         return getFluidFromId(getIdFromString(s));
     }
 
-    public static Supplier<Item> getItemFromId(ResourceLocation location){
+    public static Supplier<Item> getItemFromId(Identifier location){
         if(BuiltInRegistries.ITEM.containsKey(location)){
-            return () -> BuiltInRegistries.ITEM.get(location);
+            return () -> BuiltInRegistries.ITEM.getValue(location);
         }
         return () -> Items.AIR;
     }
 
-    public static Supplier<Block> getBlockFromId(ResourceLocation location){
+    public static Supplier<Block> getBlockFromId(Identifier location){
         if(BuiltInRegistries.BLOCK.containsKey(location)){
-            return () -> BuiltInRegistries.BLOCK.get(location);
+            return () -> BuiltInRegistries.BLOCK.getValue(location);
         }
         return () -> Blocks.AIR;
     }
 
-    public static Supplier<Fluid> getFluidFromId(ResourceLocation location){
+    public static Supplier<Fluid> getFluidFromId(Identifier location){
         if(BuiltInRegistries.FLUID.containsKey(location)){
-            return () -> BuiltInRegistries.FLUID.get(location);
+            return () -> BuiltInRegistries.FLUID.getValue(location);
         }
         return () -> Fluids.WATER;
     }
 
-    public static ResourceLocation getIdFromString(String s){
+    public static Identifier getIdFromString(String s){
         String[] split = s.split(":");
-        return ResourceLocation.fromNamespaceAndPath(split[0],split[1]);
+        return Identifier.fromNamespaceAndPath(split[0],split[1]);
     }
 
-    public static ResourceLocation getIdFromObject(Object o){
+    public static Identifier getIdFromObject(Object o){
         return switch (o){
-            case ResourceLocation id -> id;
+            case Identifier id -> id;
             case String s -> getIdFromString(s);
-            case null -> ResourceLocation.fromNamespaceAndPath("minecraft","air");
+            case null -> Identifier.fromNamespaceAndPath("minecraft","air");
             default -> throw new UnsupportedOperationException("Type Unknown");
         };
     }

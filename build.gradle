@@ -1,30 +1,32 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'idea'
     id 'net.neoforged.moddev' version '2.0.141'
+    id 'idea'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
 }
 
 version = mod_version
 group = mod_group_id
 
-repositories {
-    mavenLocal()
+sourceSets.main.resources {
+    srcDir('src/generated/resources')
+
+    exclude("**/*.bbmodel")
+    exclude("src/generated/**/.cache")
 }
 
 base {
     archivesName = mod_id
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
     version = project.neo_version
-
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
-    }
 
     runs {
         client {
@@ -45,7 +47,8 @@ neoForge {
         }
 
         data {
-            data()
+            clientData()
+
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
@@ -63,64 +66,57 @@ neoForge {
     }
 }
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
 
-repositories{
+repositories {
+    //curse maven
     maven {
-        //JEI
-        name = "Jared's maven"
-        url = "https://maven.blamejared.com/"
+        url "https://cursemaven.com"
     }
 
+    //KubeJS
     maven {
-        url 'https://maven.blamejared.com'
-    }
-
-    maven {
-        //JEI
-        url 'https://modmaven.dev/'
-    }
-
-    maven {
-        url "https://www.cursemaven.com"
+        url "https://maven.latvian.dev/releases"
         content {
-            includeGroup "curse.maven"
+            includeGroup "dev.latvian.mods"
+            includeGroup "dev.latvian.apps"
+        }
+    }
+
+    maven {
+        url 'https://jitpack.io'
+        content {
+            includeGroup "com.github.rtyley"
         }
     }
 }
 
 dependencies {
-    //JEI
-    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
-    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
-
-    //jade
-    implementation "curse.maven:jade-324717:7428884"
-
     //ae2
-    implementation "curse.maven:applied-energistics-2-223794:7027323"
-    implementation "curse.maven:guideme-1173950:7127444"
+    implementation "curse.maven:applied-energistics-2-223794:8129795"
+    implementation "curse.maven:guideme-1173950:8204880"
 
-    //ae2 jei integration
-    implementation "curse.maven:ae2-jei-integration-1074338:7727898"
+    //kubejs
+    implementation "curse.maven:kubejs-238086:8235730"
+    implementation "curse.maven:rhino-416294:8218748"
 
-    //KubeJS
-    implementation "curse.maven:kubejs-238086:7255073"
-    implementation "curse.maven:rhino-416294:7104526"
+    //jei
+    implementation "curse.maven:jei-238222:8108851"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
-    var replaceProperties = [minecraft_version      : minecraft_version,
-                             minecraft_version_range: minecraft_version_range,
-                             neo_version            : neo_version,
-                             neo_version_range      : neo_version_range,
-                             loader_version_range   : loader_version_range,
-                             mod_id                 : mod_id,
-                             mod_name               : mod_name,
-                             mod_license            : mod_license,
-                             mod_version            : mod_version,
-                             mod_authors            : mod_authors,
-                             mod_description        : mod_description]
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description]
     inputs.properties replaceProperties
     expand replaceProperties
     from "src/main/templates"
@@ -141,6 +137,10 @@ publishing {
             url "file://${project.projectDir}/repo"
         }
     }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
 }
 
 idea {
